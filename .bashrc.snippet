@@ -1,0 +1,9 @@
+osctx() {
+    local cloud
+    cloud=$(yq e '.clouds | keys | .[]' ~/.config/openstack/clouds.yaml | fzf --height 40% --reverse --prompt="Select OpenStack Cloud: ")
+
+    if [ -n "$cloud" ]; then
+        export OS_CLOUD="$cloud"
+        echo "OpenStack Cloud set to: $OS_CLOUD"
+    fi
+}
